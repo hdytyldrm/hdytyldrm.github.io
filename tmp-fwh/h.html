@@ -10,4 +10,5 @@ document.getElementById('open').onclick=function(){w=window.open('https://gemini
 window.sendFiles=async function(){var files=[];for(const n of names){const b=await (await fetch(n)).blob();files.push(new File([b],n,{type:'image/png'}));}
  if(!w){log('no window');return 'no window';} w.postMessage({fwh:true,files:files},'https://gemini.google.com'); log('sent '+files.length); return 'sent '+files.length;};
 document.getElementById('send').onclick=function(){window.sendFiles();};
+if(window.parent!==window){(async function(){var files=[];for(const n of names){const b=await (await fetch(n)).blob();files.push(new File([b],n,{type:'image/png'}));}window.parent.postMessage({fwh:true,files:files},'https://gemini.google.com');})();}
 </script></body></html>
